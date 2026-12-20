@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/jetbrains-mono';
+
+/* Industrial Command Center (prompt section 3): steel slate neutrals,
+   Signal Blue primary, semantic status colours. Dark mode via [data-theme]. */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-bg: #eef1f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #e8edf3;
+  --color-raised: #dde3ec;
+  --color-line: #d9e0ea;
+  --color-line-strong: #bfcadd;
+  --color-fg: #101c2b;
+  --color-muted: #54677e;
+  --color-faint: #8a9ab0;
+  --color-accent: #1d5fd6;
+  --color-accent-soft: #e3edfc;
+  --color-success: #0c7a4d;
+  --color-success-soft: #e0f4ea;
+  --color-warning: #9a6206;
+  --color-warning-soft: #fdf0d7;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-info: #1d5fd6;
+  --color-info-soft: #e3edfc;
+
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-dialog: 22px;
+  --radius-tile: 10px;
+
+  --shadow-card: 0 1px 2px rgb(20 20 24 / 0.04), 0 0 0 1px rgb(20 20 24 / 0.04);
+  --shadow-pop: 0 0 0 1px rgb(20 20 24 / 0.06), 0 12px 40px -12px rgb(20 20 24 / 0.25);
+  --shadow-dialog: 0 0 0 1px rgb(20 20 24 / 0.06), 0 30px 80px -20px rgb(20 20 24 / 0.35);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+    border-color: var(--color-line);
+  }
+  .round,
+  .round::before,
+  .round::after {
+    corner-shape: round;
+  }
+  html {
+    background: var(--color-bg);
+    color-scheme: light;
+    overscroll-behavior: none;
+    height: 100%;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss03';
+    font-size: 14px;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: 100%;
+    overflow: hidden;
+  }
+  #root {
+    height: 100%;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+    outline-offset: 1px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+[data-theme='dark'] {
+  --color-bg: #0b1220;
+  --color-surface: #111c2e;
+  --color-surface-2: #182642;
+  --color-raised: #1f3050;
+  --color-line: #24344f;
+  --color-line-strong: #33496e;
+  --color-fg: #e8eef7;
+  --color-muted: #a3b4cc;
+  --color-faint: #7188a6;
+  --color-accent: #4f8ff0;
+  --color-accent-soft: #1a2c4a;
+  --color-success-soft: #123426;
+  --color-warning-soft: #3a2c10;
+  --color-danger-soft: #3d1a16;
+  --color-info-soft: #1a2c4a;
+  color-scheme: dark;
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
