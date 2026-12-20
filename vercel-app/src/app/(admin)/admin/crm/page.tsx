@@ -1,13 +1,16 @@
+import { Suspense } from "react";
 import { forbidden } from "next/navigation";
 import { getAdminContext } from "@/lib/auth-admin";
-import { getAdminModuleData } from "@/lib/admin-modules";
-import ModuleView from "@/app/components/admin/ModuleView";
+import CrmConsole from "@/app/components/admin/CrmConsole";
 
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
   const ctx = await getAdminContext();
   if (!ctx) forbidden();
-  const data = await getAdminModuleData("crm", ctx.owner);
-  return <ModuleView data={data} />;
+  return (
+    <Suspense fallback={<p style={{ color: "#8fa9c4" }}>Loading CRM Workspace…</p>}>
+      <CrmConsole />
+    </Suspense>
+  );
 }

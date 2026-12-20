@@ -16,6 +16,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
     if (l) setLevel(l);
     const t = localStorage.getItem("pl-theme");
     if (t === "dark") setDark(true);
+    else if (t === "light") setDark(false);
   }, []);
 
   useEffect(() => {

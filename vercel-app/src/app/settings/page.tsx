@@ -33,19 +33,26 @@ export default function SettingsPage() {
 
   return (
     <section>
-      <h1>Field Settings</h1>
-      <form onSubmit={save}>
-        <label style={{ display: "block" }}>
-          VAT rate (%)
-          <input type="number" step="0.01" min="0" value={vat} onChange={(e) => setVat(e.target.value)} />
-        </label>
-        <label style={{ display: "block" }}>
-          <input type="checkbox" checked={recoverable} onChange={(e) => setRecoverable(e.target.checked)} /> VAT recoverable
-        </label>
-        <button type="submit">Save</button>
-      </form>
-      {message && <p>{message}</p>}
-      <p>Currency: AED (fixed). Timezone: Asia/Dubai (fixed).</p>
+      <h1 style={{ marginTop: 0, fontSize: 24 }}>Field Settings</h1>
+      <div className="card" style={{ maxWidth: 520 }}>
+        <form onSubmit={save} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13, color: "var(--muted)" }}>
+            VAT rate (%)
+            <input type="number" step="0.01" min="0" value={vat} onChange={(e) => setVat(e.target.value)} />
+          </label>
+          <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
+            <input type="checkbox" checked={recoverable} onChange={(e) => setRecoverable(e.target.checked)} />
+            VAT recoverable
+          </label>
+          <div>
+            <button type="submit" className="btn btn-primary">Save Settings</button>
+          </div>
+        </form>
+        {message && <p className={message.startsWith("Saved") ? "msg-ok" : "msg-err"}>{message}</p>}
+        <p style={{ marginBottom: 0, marginTop: 14, fontSize: 12, color: "var(--muted)" }}>
+          Currency: AED (fixed) · Timezone: Asia/Dubai (fixed)
+        </p>
+      </div>
     </section>
   );
 }

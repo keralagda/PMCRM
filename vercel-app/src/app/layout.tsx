@@ -7,8 +7,8 @@ export const metadata = { title: "Powerline Machinery Platform" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body style={{ fontFamily: "Inter, system-ui, sans-serif", background: "#f8fafc", color: "#1e293b" }}>
+    <html lang="en" suppressHydrationWarning>
+      <body>
         <ExperienceProvider>
           <Shell>{children}</Shell>
         </ExperienceProvider>
